@@ -8,14 +8,14 @@ documentation: ug
 appliesto: UI Component Suite, Scheduler SDK
 ---
 
-# Date Navigation and Restriction in .NET MAUI Scheduler
+# Date navigation and restriction in .NET MAUI Scheduler
 
 ## Date navigation
 
 The [.NET MAUI Scheduler](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html) control allows to navigate through dates either programmatically or by using the [forward](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_Forward) and [backward](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_Backward) buttons, and it is applicable to all the Scheduler views.
 
-N> 
-Touch gesture is not working, as the framework is facing an [issue](https://github.com/dotnet/maui/issues/3561) 
+N>
+Touch gesture is not working, as the framework is facing an [issue](https://github.com/dotnet/maui/issues/3561)
 
 ### Programmatic date navigation
 
@@ -47,7 +47,7 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-N> 
+N>
 When navigating before a minimum date, the date will be reset to the scheduler minimum date, and when navigating beyond a maximum date, the date will be reset to the scheduler maximum date.
 
 ### Programmatic date selection
@@ -93,7 +93,7 @@ The [SfScheduler](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
 
@@ -102,7 +102,7 @@ The [SfScheduler](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.
             <RowDefinition />
             <RowDefinition Height="30" />
         </Grid.RowDefinitions>
-        <scheduler:SfScheduler x:Name="scheduler" 
+        <scheduler:SfScheduler x:Name="scheduler"
                                View="Week" >
         </scheduler:SfScheduler>
         <Button x:Name="button" Text="Forward" Clicked="OnButtonClicked" Grid.Row="1" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand" />
@@ -138,7 +138,7 @@ The [SfScheduler](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
 
@@ -147,7 +147,7 @@ The [SfScheduler](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.
             <RowDefinition />
             <RowDefinition Height="30" />
         </Grid.RowDefinitions>
-        <scheduler:SfScheduler x:Name="scheduler" 
+        <scheduler:SfScheduler x:Name="scheduler"
                                View="Week" >
         </scheduler:SfScheduler>
         <Button x:Name="button" Text="Backward" Clicked="OnButtonClicked" Grid.Row="1" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand" />
@@ -183,11 +183,11 @@ By using the [AllowViewNavigation](https://help.syncfusion.com/cr/maui/Syncfusio
 {% tabs %}
 {% highlight XAML hl_lines="6" %}
 
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
 
-    <scheduler:SfScheduler x:Name="scheduler" 
+    <scheduler:SfScheduler x:Name="scheduler"
                             AllowViewNavigation="True">
     </scheduler:SfScheduler>
 </ContentPage>
@@ -225,11 +225,11 @@ You can enable the date picker for the scheduler by using the [ShowDatePickerBut
 {% tabs %}
 {% highlight XAML hl_lines="6" %}
 
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
 
-    <scheduler:SfScheduler x:Name="scheduler" 
+    <scheduler:SfScheduler x:Name="scheduler"
                            ShowDatePickerButton="True">
     </scheduler:SfScheduler>
 </ContentPage>
@@ -266,11 +266,11 @@ The default value of [AllowedViews](https://help.syncfusion.com/cr/maui/Syncfusi
 {% tabs %}
 {% highlight XAML hl_lines="6" %}
 
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
 
-    <scheduler:SfScheduler x:Name="scheduler" 
+    <scheduler:SfScheduler x:Name="scheduler"
                            AllowedViews="Day,Week,WorkWeek,Month,TimelineDay,TimelineWeek,TimelineWorkWeek,TimelineMonth" >
     </scheduler:SfScheduler>
 </ContentPage>
@@ -304,12 +304,12 @@ N> When [ShowAllowedViews](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.S
 {% tabs %}
 {% highlight XAML hl_lines="7" %}
 
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
 
-    <scheduler:SfScheduler x:Name="scheduler" 
-                           AllowedViews="Day,Week,WorkWeek,Month,TimelineDay,TimelineWeek,TimelineWorkWeek,TimelineMonth" 
+    <scheduler:SfScheduler x:Name="scheduler"
+                           AllowedViews="Day,Week,WorkWeek,Month,TimelineDay,TimelineWeek,TimelineWorkWeek,TimelineMonth"
                            ShowAllowedViews="false">
     </scheduler:SfScheduler>
 </ContentPage>
@@ -335,17 +335,17 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-### Enable or disable swipe navigation 
+### Enable or disable swipe navigation
 
 The [EnableSwipeNavigation](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_EnableSwipeNavigation) property determines whether users can navigate between dates using the scheduler's built-in navigation interactions. By default, `EnableSwipeNavigation` is set to `true`, allowing users to navigate using swipe gestures and the navigation buttons in the scheduler header. Setting `EnableSwipeNavigation` to `false` disables these navigation interactions.
 
-{% tabs %}  
+{% tabs %}
 {% highlight XAML tabtitle="XAML" hl_lines="6" %}
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
 
-    <scheduler:SfScheduler x:Name="scheduler" 
+    <scheduler:SfScheduler x:Name="scheduler"
                            EnableSwipeNavigation="False"/>
 </ContentPage>
 {% endhighlight %}
@@ -364,7 +364,7 @@ public partial class MainPage : ContentPage
         this.Content = scheduler;
     }
 }
-{% endhighlight %}  
+{% endhighlight %}
 {% endtabs %}
 
 ## Date restriction
@@ -429,7 +429,7 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-### Selectable day predicate (Blackout dates)
+### Selectable day predicate (blackout dates)
 
 The [SelectableDayPredicate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_SelectableDayPredicate) functions allows certain days for selection. Only the days that `SelectableDayPredicate` returns true will be selectable in the Scheduler.
 

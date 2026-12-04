@@ -9,7 +9,7 @@ keywords : .net maui scheduler, .net maui scheduler appointment editor, net maui
 appliesto: UI Component Suite, Scheduler SDK
 ---
 
-# Appointment Editor in .NET MAUI Scheduler
+# Appointment editor in .NET MAUI Scheduler
 
 The Appointment Editor is a popup dialog used for adding, editing, or deleting appointments in the Scheduler. It provides fields for entering detailed event information, along with options for color customization, recurrence configuration, and timezone selection. The editor can be opened by double‑tapping a time slot or an existing appointment.
 
@@ -23,7 +23,7 @@ By default, `AppointmentEditorMode` is set to `None`. To enable the Appointment 
 
 {% tabs %}
 {% highlight xaml tabtitle="XAML" hl_lines="6" %}
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
     <scheduler:SfScheduler x:Name="scheduler"
@@ -49,17 +49,17 @@ public partial class MainPage : ContentPage
 
 ![Appointment-Editor-In-.NET-MAUI-SfScheduler](images/appointment-editor/appointment-editor.gif)
 
-## Adding Appointments
+## Adding appointments
 
 Appointments can be created using the appointment editor window.
- 
+
 Double-tapping a time slot opens the editor, where appointment details can be entered and saved.
- 
+
 To allow appointment creation, configure the [AppointmentEditorMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorMode.html) property with the `Add` option. If the `AppointmentEditorMode` does not include `Add`, double‑tapping a time slot will not open the editor.
 
 {% tabs %}
 {% highlight xaml tabtitle="XAML" hl_lines="6" %}
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
     <scheduler:SfScheduler x:Name="scheduler"
@@ -85,13 +85,13 @@ public partial class MainPage : ContentPage
 
 ![Creating-Appointment-In-.NET-MAUI-SfScheduler](images/appointment-editor/add-appointment.png)
 
-## Editing Appointment
+## Editing appointment
 
 Existing appointments can be modified through the appointment editor. To allow editing, set the [AppointmentEditorMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorMode.html) to `Edit`.
 
 {% tabs %}
 {% highlight xaml tabtitle="XAML" hl_lines="6" %}
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
     <scheduler:SfScheduler x:Name="scheduler"
@@ -114,30 +114,30 @@ public partial class MainPage : ContentPage
 }
 {% endhighlight %}
 {% endtabs %}
- 
+
 Double-tapping an appointment displays a dialog that shows the appointment details such as subject and time. The dialog includes the following options:
- 
+
 - **Edit** – Opens the appointment editor to modify the appointment.
 - **Delete** – Deletes the appointment.
 - **Close** – Closes the dialog.
 
 ![Editing-Appointment-In-.NET-MAUI-SfScheduler](images/appointment-editor/edit-appointment.png)
- 
+
 Selecting `Edit` opens the editor filled in with the current appointment details. After making changes, select `Save` to update the appointment or `Cancel` to discard changes.
 
 ![Edit-Appointment-In-.NET-MAUI-SfScheduler](images/appointment-editor/edit-event.png)
- 
+
 When the scheduler is bound to a data source, the updated values are automatically reflected in the underlying data object.
 
 ### Editing recurring appointment
 
 When editing a recurring appointment, a dialog appears requesting confirmation on whether to modify:
- 
+
 - The entire series, or
 - Only the selected occurrence
 
 ![Editing-Recurring-Appointment-In-.NET-MAUI-SfScheduler](images/appointment-editor/edit-recurring-appointment.png)
- 
+
 After selecting the required option, the appointment editor opens with the corresponding appointment details. Changes can then be applied to either the entire series or the selected occurrence.
 
 ## Open appointment editor popups programmatically
@@ -146,7 +146,7 @@ The Scheduler allows appointment-management popups to be opened programmatically
 
 N> These methods are applicable only when the appointment editor is enabled through the `AppointmentEditorMode` property. If the appointment editor is disabled, calling these methods has no effect.
 
-### Open Add Appointment Popup
+### Open add appointment popup
 
 The add appointment popup is used to create a new appointment by entering details such as subject, start time, end time, location, recurrence information, and notes.
 
@@ -154,17 +154,17 @@ To open the add appointment popup, call the [OpenAddPopup](https://help.syncfusi
 
 {% tabs %}
 {% highlight xaml %}
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
         <Grid RowDefinitions="0.9*,0.1*">
             <scheduler:SfScheduler x:Name="Scheduler"
                                    View="Week"
                                    AppointmentEditorMode="Add,Edit"/>
-            <Button Grid.Row="1" 
-                    x:Name="Add" 
-                    Text="Add" 
-                    Clicked="Add_Clicked" 
+            <Button Grid.Row="1"
+                    x:Name="Add"
+                    Text="Add"
+                    Clicked="Add_Clicked"
                     HeightRequest="50"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"/>
@@ -190,7 +190,7 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-### Open Edit Appointment Popup
+### Open edit appointment popup
 
 The edit appointment popup is used to modify the details of an existing appointment.
 
@@ -198,17 +198,17 @@ Use the [OpenEditPopup(object appointment)](https://help.syncfusion.com/cr/maui/
 
 {% tabs %}
 {% highlight xaml %}
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
         <Grid RowDefinitions="0.9*,0.1*">
             <scheduler:SfScheduler x:Name="Scheduler"
                                    View="Week"
                                    AppointmentEditorMode="Add,Edit"/>
-            <Button Grid.Row="1" 
-                    x:Name="Edit" 
-                    Text="Edit" 
-                    Clicked="Edit_Clicked" 
+            <Button Grid.Row="1"
+                    x:Name="Edit"
+                    Text="Edit"
+                    Clicked="Edit_Clicked"
                     HeightRequest="50"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"/>
@@ -246,7 +246,7 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-### Open Quick Info Popup
+### Open quick info popup
 
 The quick info popup provides a compact view of appointment details.
 
@@ -254,17 +254,17 @@ Use the [OpenQuickInfoPopup(object appointment)](https://help.syncfusion.com/cr/
 
 {% tabs %}
 {% highlight xaml %}
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
         <Grid RowDefinitions="0.9*,0.1*">
             <scheduler:SfScheduler x:Name="Scheduler"
                                    View="Week"
                                    AppointmentEditorMode="Add,Edit"/>
-            <Button Grid.Row="1" 
-                    x:Name="QuickInfo" 
-                    Text="QuickInfo" 
-                    Clicked="QuickInfo_Clicked" 
+            <Button Grid.Row="1"
+                    x:Name="QuickInfo"
+                    Text="QuickInfo"
+                    Clicked="QuickInfo_Clicked"
                     HeightRequest="50"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"/>
@@ -302,25 +302,25 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-### Open Delete Confirmation Popup
+### Open delete confirmation popup
 
-The delete confirmation popup is used to confirm the removal of an appointment before it is deleted. 
+The delete confirmation popup is used to confirm the removal of an appointment before it is deleted.
 
 Use the [DeleteAppointment(object appointment)](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_DeleteAppointment_System_Object_) method to display the delete confirmation popup. The appointment parameter specifies the appointment for which the confirmation is displayed. The appointment can be a SchedulerAppointment or a custom appointment object.
 
 {% tabs %}
 {% highlight xaml %}
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
         <Grid RowDefinitions="0.9*,0.1*">
             <scheduler:SfScheduler x:Name="Scheduler"
                                    View="Week"
                                    AppointmentEditorMode="Add,Edit"/>
-            <Button Grid.Row="1" 
-                    x:Name="Delete" 
-                    Text="Delete" 
-                    Clicked="Delete_Clicked" 
+            <Button Grid.Row="1"
+                    x:Name="Delete"
+                    Text="Delete"
+                    Clicked="Delete_Clicked"
                     HeightRequest="50"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"/>
@@ -360,13 +360,13 @@ public partial class MainPage : ContentPage
 
 ## Events
 
-### Appointment Editor Opening
+### Appointment editor opening
 
 The [AppointmentEditorOpening](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_AppointmentEditorOpening) event is raised before the appointment editor dialog appears. It occurs when an appointment is double‑tapped for modification or when a time slot is double‑tapped to create a new appointment. Set the event args' `Cancel` property to `true` to prevent the editor from opening.
 
 {% tabs %}
 {% highlight xaml tabtitle="XAML" hl_lines="7" %}
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
     <scheduler:SfScheduler x:Name="scheduler"
@@ -405,7 +405,7 @@ The [AppointmentEditorOpeningEventArgs](https://help.syncfusion.com/cr/maui/Sync
 
 {% tabs %}
 {% highlight xaml tabtitle="XAML" hl_lines="7" %}
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
     <scheduler:SfScheduler x:Name="scheduler"
@@ -439,13 +439,13 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-### Appointment Editor Closing
+### Appointment editor closing
 
 The [AppointmentEditorClosing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_AppointmentEditorClosing) event is triggered when the appointment editor is about to close after performing an action such as Add, Edit, Delete, or Cancel. This event allows you to control the close operation and optionally handle the performed action. Set the event args' `Cancel` property to `true` to stop the editor from closing.
 
 {% tabs %}
 {% highlight xaml tabtitle="XAML" hl_lines="7" %}
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
     <scheduler:SfScheduler x:Name="scheduler"
@@ -473,7 +473,7 @@ public partial class MainPage : ContentPage
 }
 {% endhighlight %}
 {% endtabs %}
- 
+
 The [AppointmentEditorClosingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorClosingEventArgs.html) contains details about the operation performed in the editor.
 
 - [Action](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorClosingEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorClosingEventArgs_Action) : Indicates the action executed in the editor. Possible values are members of the [AppointmentEditorAction](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorAction.html) enum: `Add`, `Edit`, `Delete`, or `Cancel`.
@@ -484,7 +484,7 @@ The [AppointmentEditorClosingEventArgs](https://help.syncfusion.com/cr/maui/Sync
 
 {% tabs %}
 {% highlight xaml tabtitle="XAML" hl_lines="7" %}
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
     <scheduler:SfScheduler x:Name="scheduler"
@@ -515,15 +515,15 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-### Recurring Appointment Beginning Edit
+### Recurring appointment beginning edit
 
 The [RecurringAppointmentBeginningEdit](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_RecurringAppointmentBeginningEdit) event occurs when a recurring appointment is edited or deleted. This event lets you control how recurring appointments are modified.
- 
+
 The [RecurringAppointmentBeginningEditEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.RecurringAppointmentBeginningEditEventArgs.html) contains details about the editing behavior of a recurring appointment.
 
 - [EditMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.RecurringAppointmentBeginningEditEventArgs.html#Syncfusion_Maui_Scheduler_RecurringAppointmentBeginningEditEventArgs_EditMode) : Defines how the recurring appointment should be edited.
- 
-#### RecurringAppointmentEditMode Options
+
+#### RecurringAppointmentEditMode options
 
 - [User](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.RecurringAppointmentEditMode.html#Syncfusion_Maui_Scheduler_RecurringAppointmentEditMode_User) : Displays a dialog prompting whether to edit a single occurrence or the entire series.
 - [Occurrence](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.RecurringAppointmentEditMode.html#Syncfusion_Maui_Scheduler_RecurringAppointmentEditMode_Occurrence) : Edits only the selected occurrence in the series.
@@ -531,7 +531,7 @@ The [RecurringAppointmentBeginningEditEventArgs](https://help.syncfusion.com/cr/
 
 {% tabs %}
 {% highlight xaml tabtitle="XAML" hl_lines="7" %}
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
     <scheduler:SfScheduler x:Name="scheduler"
@@ -560,7 +560,7 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-## Quick Info Template
+## Quick info template
 
 The [QuickInfoTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_QuickInfoTemplate) property of [SfScheduler](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html) lets you customize the content displayed in the quick info popup. By default, `QuickInfoTemplate` is `null`, and the built‑in quick info UI is shown. When a custom template is provided, it replaces the default popup with developer‑defined content.
 
